@@ -1,24 +1,37 @@
 # Basic Research, Applied Research, and Growth
 
-**Abstract.** It is by now widely recognized that research and development (R\&D) spending  is a fundamental driver of economic growth. Recent theoretical work has suggested that the kind of R\&D spending ought to matter [(Akcigit, 2021)](https://academic.oup.com/restud/article/88/1/1/5922649) with a particular focus on the distinction between basic and applied research. What are the returns on these two types of research? How can estimates of these returns help us think about the appropriate allocation of R\&D spending between basic and applied research? To answer these questions we leverage county level data on the universe of contractual agreements by the United States (US) Federal Government from 2001 to 2023. Using national R\&D spending as an instrument for local spending, we estimate that the spending multiplier on basic R\&D is around two, whereas applied research has a multiplier around one. Basic research also generates more new patenting activity, raising total patents by around 5\% for a 1\% increase in spending relative to GDP- roughly double the increase due to applied R\&D spending
+# Replication
+The file ```main.py``` in the ```code``` folder dictates the run order for the full project. All you have to do to replicate the paper is run 
+```main.py```. We are planning to ship the replication package on Zenodo with the following directory structure:
 
-## Data Sources
-1. [Annual County Level GDP](https://www.bea.gov/data/gdp/gdp-county-metro-and-other-areas) - GDP by county is retrieved from the BEA.
-2. [Usa Spending Contract Data](https://www.usaspending.gov/)
-3. [US Patent Data](https://patentsview.org/home) - Downloaded from bulk download tables.
+```
+.
+├── README.md
+├── LICENSE
+├── code/
+│   ├── main.py                 Runs the full pipeline, in order
+│   ├── config.py               Project paths and constants
+│   ├── make_transactions.py    USASpending archives -> column-pruned parquet
+│   ├── make_awards.py          Transactions -> one row per contract
+│   └── make_cz_year.py           Awards -> commuting-zone panel
+├── xwalk/                      Geographic and classification crosswalks
+│   ├── commuting-zones-2020.csv
+│   └── psc_codes.xlsx
+└── analysis/                   Analysis files. Shipped, so the paper can be
+                                reproduced without re-downloading anything.
+```
+The shipped package, as you can see will include our analysis and crosswalk files. A replicator could clone this repo from GitHub but they would not have any data files present, only code. Running ```python  code/main.py --scratch``` rebuilds `analysis/` from scratch by pulling the raw data from the USASpending API. This is not recommended as it takes time, requires space, and all the code that processes the raw
+data and outputs the analysis files is included here in replication: `make_transactions.py, make_awards.py,` and `make_cz_year.py`. 
 
-## Code Remarks and Run Order
-**Remark.** You should set your working directory to the code folder. All file paths are relative the code folder.
+If you do choose to run the full data pipeline, `main.py` will create a `data/` directory inside the
+project directory with the following structure:
+```
+data/
+├── raw/              Downloaded archives. Converted to parquet and deleted after conversion.
+├── transactions/     One row per transaction, pruned columns, by fiscal year
+├── awards/           One row per contract, instead of per transaction
+└── manifest/         Records which vintage of the source data was pulled
+```
 
-**Stata Dependencies.**
-- [ivreghdfe](https://github.com/sergiocorreia/ivreghdfe). See link for installation instructions.
-
-**Cleaning and Analysis File Creation.** 
-- `contract_data_work.ipynb`: Clean and prepare raw contract data for merge with other county level data
-    - *Ouput:* `county_panel.csv`
-- `MakeCountyAnalysis.do`: Generate a county level analysis file for baseline estimates
-    - *Output:* `CountyAnalysisFile.dta`
-
-**Baseline Regressions.** 
-- `lpiv_ticeraskin.do`: Our basline regressions, based on the LPIV estimator. Preprocessing functions can be found in `functions_ticeraskin.do`.
-    - *Output:* `lp_gdp_iv_nw.pdf`, `lp_patents_iv_nw.pdf`
+**NB.** USASpending revises its historical data, so a rebuild may not reproduce the
+shipped `analysis/` files exactly. The `manifest/` directory records the vintage we used.
