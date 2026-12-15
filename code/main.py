@@ -37,7 +37,7 @@ def main():
     if args.scratch:
         # TODO: uncomment each as the module gets its run() function.
         make_transactions.run()
-        # make_contracts.run()
+        make_contracts.run()
         # make_cz_year.run()
     elif not any(config.ANALYSIS.iterdir()):
         # Replicators who cloned the git repo, and did not specify scratch have an

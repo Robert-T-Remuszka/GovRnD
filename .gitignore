@@ -11,5 +11,7 @@ __pycache__/
 *.zip
 code/*_scratch.py
 job_transactions.sh
+job_contracts.sh
 slurm-*.out
 .vscode/settings.json
+
