@@ -12,3 +12,4 @@ __pycache__/
 code/*_scratch.py
 job_transactions.sh
 slurm-*.out
+.vscode/settings.json
