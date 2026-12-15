@@ -4,14 +4,14 @@ RUN ORDER: This file runs other files. It does so in the following
 order. You just have to run this main.py file. See README
 0. config.py
 1. make_transactions.py
-2. make_awards.py
+2. make_contracts.py
 3. make_cz_year.py
 """
 import argparse
 
 import config
 import make_transactions
-import make_awards
+import make_contracts
 import make_cz_year
 
 def main():
@@ -35,9 +35,10 @@ def main():
 
     # Build import data from USA Spending and clean it into our analysis files if user wants
     if args.scratch:
+        # TODO: uncomment each as the module gets its run() function.
         make_transactions.run()
-        make_awards.run()
-        make_cz_year.run()
+        # make_contracts.run()
+        # make_cz_year.run()
     elif not any(config.ANALYSIS.iterdir()):
         # Replicators who cloned the git repo, and did not specify scratch have an
         # empty analysis file. They must download the official replication file (non-empty analysis/)
@@ -47,7 +48,7 @@ def main():
             "package, or run `python code/main.py --scratch` to rebuild it (not recommended, see README)."
         )
 
-    # To-Do: populate make_transactions, make_awards and make_cz_year with code and run the baseline DiD design.
+    # To-Do: populate make_contracts and make_cz_year with code and run the baseline DiD design.
 
 if __name__ == "__main__":
     main()
