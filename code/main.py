@@ -35,6 +35,8 @@ def main():
 
     # Build import data from USA Spending and clean it into our analysis files if user wants
     if args.scratch:
+        # Patent data needs a personal API key, so stop early if the user has not supplied one
+        config.ensure_credentials()
         # TODO: uncomment each as the module gets its run() function.
         make_transactions.run()
         make_contracts.run()

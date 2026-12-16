@@ -10,6 +10,7 @@ __pycache__/
 *.dta
 *.zip
 code/*_scratch.py
+code/config_local.py
 job_transactions.sh
 job_contracts.sh
 slurm-*.out
