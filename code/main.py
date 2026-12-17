@@ -6,7 +6,8 @@ order. You just have to run this main.py file. See README
 1. make_transactions.py
 2. make_contracts.py
 3. make_patents.py
-4. make_cz_year.py
+4. make_qcew.py
+5. make_cz_year.py
 """
 import argparse
 
@@ -14,6 +15,7 @@ import config
 import make_transactions
 import make_contracts
 import make_patents
+import make_qcew
 import make_cz_year
 
 def main():
@@ -43,6 +45,7 @@ def main():
         make_transactions.run()
         make_contracts.run()
         make_patents.run()
+        make_qcew.run()
         # make_cz_year.run()
     elif not any(config.ANALYSIS.iterdir()):
         # Replicators who cloned the git repo, and did not specify scratch have an
