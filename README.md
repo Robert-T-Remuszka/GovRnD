@@ -14,7 +14,8 @@ The file ```main.py``` in the ```code``` folder dictates the run order for the f
 │   ├── make_transactions.py    USASpending API -> one parquet per fiscal year
 │   ├── make_contracts.py       Transactions -> one row per contract
 │   ├── make_patents.py         USPTO Open Data Portal -> PatentsView tables
-│   └── make_cz_year.py         Contracts -> commuting-zone panel
+│   ├── make_qcew.py            BLS QCEW -> one parquet per year
+│   └── make_cz_quarter.py      Contracts -> commuting-zone x quarter panel
 ├── xwalk/                      Geographic and classification crosswalks
 │   ├── commuting-zones-2020.csv
 │   └── psc_codes.xlsx
@@ -22,7 +23,7 @@ The file ```main.py``` in the ```code``` folder dictates the run order for the f
                                 reproduced without re-downloading anything.
 ```
 The shipped package, as you can see will include our analysis and crosswalk files. A replicator could clone this repo from GitHub but they would not have any data files present, only code. Running ```python  code/main.py --scratch``` rebuilds `analysis/` from scratch by pulling the raw data from the USASpending API. This is not recommended as it takes time, requires space, and all the code that processes the raw
-data and outputs the analysis files is included here in replication: `make_transactions.py, make_contracts.py, make_patents.py,` and `make_cz_year.py`. 
+data and outputs the analysis files is included here in replication: `make_transactions.py, make_contracts.py, make_patents.py, make_qcew.py,` and `make_cz_quarter.py`. 
 
 # API credentials
 
