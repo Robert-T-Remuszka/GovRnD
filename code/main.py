@@ -41,12 +41,11 @@ def main():
     if args.scratch:
         # Patent data needs a personal API key, so stop early if the user has not supplied one
         config.ensure_credentials()
-        # TODO: uncomment each as the module gets its run() function.
         make_transactions.run()
         make_contracts.run()
         make_patents.run()
         make_qcew.run()
-        # make_cz_quarter.run()
+        make_cz_quarter.run()
     elif not any(config.ANALYSIS.iterdir()):
         # Replicators who cloned the git repo, and did not specify scratch have an
         # empty analysis file. They must download the official replication file (non-empty analysis/)
@@ -56,7 +55,7 @@ def main():
             "package, or run `python code/main.py --scratch` to rebuild it (not recommended, see README)."
         )
 
-    # To-Do: populate make_contracts and make_cz_quarter with code and run the baseline DiD design.
+    # To-Do: run the baseline DiD design off analysis/cz_quarter.dta.
 
 if __name__ == "__main__":
     main()

@@ -15,6 +15,7 @@ code/config_local.py
 job_transactions.sh
 job_contracts.sh
 job_qcew.sh
+job_pipeline.sh
 
 slurm-*.out
 .vscode/settings.json
