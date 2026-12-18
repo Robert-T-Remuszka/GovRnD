@@ -19,5 +19,5 @@ job_qcew.sh
 job_pipeline.sh
 
 slurm-*.out
-.vscode/settings.json
+.vscode/
 
